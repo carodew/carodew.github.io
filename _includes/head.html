@@ -6,14 +6,11 @@
 	<meta name="author" content="Carolyn Dew">
 	<meta name="description" content="{% if page.excerpt %}{{ page.excerpt | strip_html | strip_newlines | truncate: 160 }}{% else %}{{ site.description }}{% endif %}">
 
-	<!-- Typekit goes before CSS to prevent FOUT -->
-	<script src="https://use.typekit.net/mik1jeq.js"></script>
-	<script>
-		try {
-			Typekit.load();
-		} catch(e) {
-		}
-	</script>
+	<!-- Adobe Fonts (Typekit), loaded before our own stylesheet so the faces
+	     are available as it is parsed. This replaced the legacy JS embed: its
+	     Typekit.load() call existed to add wf-loading / wf-active classes to
+	     <html>, and nothing here ever styled them. -->
+	<link rel="stylesheet" href="https://use.typekit.net/mik1jeq.css">
 
 	<link rel="stylesheet" href="{{ "/css/main.css" | relative_url }}">
 
