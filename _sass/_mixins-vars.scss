@@ -23,7 +23,14 @@ $color-base-text: $darkGray;
 $color-light-text: $medGray;
 
 $color-primary: $green;
+// The focus outline. 4.86:1 on $offwhite and 4.31:1 on $color-primary-very-light,
+// so it clears the 3:1 a focus indicator needs against either background it can
+// land on - note that bar is 3:1, not the 4.5:1 that applies to text.
 $color-primary-light: #0B7964;
+// A text background, not a text color: it sits behind links on hover and behind
+// .proprietary-statement. Changing it changes what the text on top is measured
+// against, so recheck those pairings, not just this value against the page.
+// Currently $green on it is 5.43:1 and $darkGray on it is 10.21:1.
 $color-primary-very-light: #E3E8E7;
 
 $color-default-link: $color-primary;

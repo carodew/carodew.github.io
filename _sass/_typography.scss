@@ -78,7 +78,6 @@ a {
 	color: $color-default-link;
 	text-decoration: underline;
 	@include commonTransition(background-color, 0.3s); 
-	//@include commonTransition (background-color, 0.3s);
 	&:hover, &:active {
 		color: $color-default-hover;
 		background-color: $color-primary-very-light;
