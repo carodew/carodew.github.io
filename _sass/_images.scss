@@ -10,7 +10,7 @@ img {
 figcaption {
 	font-size: 0.8em;
 	text-transform: uppercase;
-	color: #888888;
+	color: $color-light-text;
 	letter-spacing: 0.1em;
 	@media screen and (min-width: $breakpoint1) {
 		position: absolute;

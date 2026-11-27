@@ -1,35 +1,33 @@
 /* ================== Colors ================== */
 
-// Contrast ratios below are measured against $offwhite. Recheck them if that
-// value changes: the figures recorded here before were computed against the
-// old #fdfdfd and overstated every one of them.
+// Contrast ratios below are measured against $offwhite, and are recorded by
+// hand - nothing recomputes them when a value changes. Recheck them whenever
+// $offwhite or any token here moves. AA needs 4.5:1 for normal text and 3:1
+// for text at 24px+ (or 18.66px+ bold); AAA needs 7:1.
 
 $offwhite: #F5F4F2;
-//$gray: #E7E7E7;
-$red: #c02710; // 4.80:1 on $offwhite - passes AA for text, little headroom
-$green: #0A6855;
+$green: #0A6855; // 6.12:1 on $offwhite - passes AA for text; the link color
 
 $verylightgray: #EAE8E8; // secondary background
-$lightGray: #C5BDC1; // 1.49:1 on $offwhite - decorative only, never text
-$medGray: #656363; // 4.83:1 on $offwhite - passes AA for text, little headroom
-$darkGray: #262525; // 12.36:1 on $offwhite - passes AAA
+$lightGray: #C5BDC1; // 1.67:1 on $offwhite - decorative only, never text
+$medGray: #6B6B6B; // 4.85:1 on $offwhite - passes AA for text, little headroom
+$darkGray: #262525; // 13.91:1 on $offwhite - passes AAA
 
 
 // Color Assignments 
 
 $color-background: $offwhite; 
-//$color-background: #EBF0F4;
 $color-secondary-background: $verylightgray;
 
 $color-base-text: $darkGray; 
 $color-light-text: $medGray;
 
 $color-primary: $green;
-$color-primary-light: lighten($color-primary, 15%);
+$color-primary-light: lighten($color-primary, 10%);
 $color-primary-very-light: lighten($color-primary, 50%);
 
 $color-default-link: $color-primary;
-$color-default-hover: lighten($color-default-link, 15%);
+$color-default-hover: #0B7964;
 
 /* ================== Layout/Breakpoints ================== */
 
