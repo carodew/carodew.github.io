@@ -77,17 +77,18 @@ ul.unstyled, ol.unstyled {
 a {
 	color: $color-default-link;
 	text-decoration: underline;
-	@include commonTransition(color, 0.3s); 
+	@include commonTransition(background-color, 0.3s); 
 	//@include commonTransition (background-color, 0.3s);
 	&:hover, &:active {
 		color: $color-default-hover;
+		background-color: $color-primary-very-light;
 		text-decoration: underline;
 		outline:0;
 	}
 	&:focus {
-		outline: thin dotted #333;
-		outline: 5px auto -webkit-focus-ring-color;
-		outline-offset: -2px;
+		outline: 2px dotted $color-primary-light;
+		outline-offset: 1px;
+		border-radius: 2px;
 	}
 }
 

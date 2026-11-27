@@ -10,7 +10,7 @@ $green: #0A6855; // 6.12:1 on $offwhite - passes AA for text; the link color
 
 $verylightgray: #EAE8E8; // secondary background
 $lightGray: #C5BDC1; // 1.67:1 on $offwhite - decorative only, never text
-$medGray: #6B6B6B; // 4.85:1 on $offwhite - passes AA for text, little headroom
+$medGray: #6B6B6B; // 4.85:1 on $offwhite - passes AA for text
 $darkGray: #262525; // 13.91:1 on $offwhite - passes AAA
 
 
@@ -23,11 +23,11 @@ $color-base-text: $darkGray;
 $color-light-text: $medGray;
 
 $color-primary: $green;
-$color-primary-light: lighten($color-primary, 10%);
-$color-primary-very-light: lighten($color-primary, 50%);
+$color-primary-light: #0B7964;
+$color-primary-very-light: #E3E8E7;
 
 $color-default-link: $color-primary;
-$color-default-hover: #0B7964;
+$color-default-hover: $color-primary;
 
 /* ================== Layout/Breakpoints ================== */
 
