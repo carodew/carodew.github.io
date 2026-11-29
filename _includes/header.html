@@ -1,7 +1,24 @@
+{% comment %}
+  The site name and tagline are one phrase, so they share a wrapper and the
+  tagline is part of the accessible name: "Carolyn Dew: designer, researcher,
+  sense-maker". The colon is screen-reader-only - the two sit in separate
+  columns, so a visible colon would be stranded.
+
+  Which element wraps them depends on the page. On the homepage the site name
+  is what the page is about, so it is the h1. Case studies have their own h1
+  (the case study title), so there the wrapper is a plain paragraph - not an
+  h2, which would place a subheading ahead of the page's own h1 and invert the
+  outline.
+
+  .roles is a span rather than a p because an h1 accepts only phrasing content.
+{% endcomment %}
+{% capture siteName %}<a href="{{ "/" | relative_url }}" class="logotype"><img src="{{ "/img/carolyndew.png" | relative_url }}" alt="Carolyn&nbsp;Dew" /></a><span class="hidden-accessible">:</span><span class="roles">designer, researcher, sense-maker</span>{% endcapture %}
 <header>
-	<h1><a href="{{ "/" | relative_url }}" class="logotype"> <img src="/img/carolyndew.png" alt="Carolyn&nbsp;Dew" /> </a><span class="hidden-accessible">Carolyn Dew</span></h1>
-<p class="roles">designer, researcher, sense-maker
-</p>
+	{% if page.layout == 'project' %}
+	<p class="site-name">{{ siteName }}</p>
+	{% else %}
+	<h1 class="site-name">{{ siteName }}</h1>
+	{% endif %}
 	<div class="visible-print print-contact">
 		<p>
 			designer, researcher, sense-maker

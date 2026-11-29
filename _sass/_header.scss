@@ -4,24 +4,27 @@ header {
 	background-color: transparent;
 	position: relative;
 	margin: 0;
-	@include pageColumns; // shares the body's left edge and column grid
+	@include pageContainer; // shares the body's left edge and gutters
 	color: $color-light-text;
 	font-family: $sansStack;
-	h1 {
-		margin: 0;
-		line-height: 1.5em;
-		font-size: 100%;
-		font-weight: normal;
-		color: #333;
-		border-right: 0 none;
-		font-family: $sansStack;
-		@media screen and (min-width: $breakpointColumns) {
-			grid-column: 1;
-			// Right-aligned so the logotype meets the same gutter edge as the
-			// section labels in the body. Below this breakpoint it stays left,
-			// where the labels are also left-aligned.
-			text-align: right;
-		}
+}
+
+// Wraps the logotype and the tagline - an h1 on the homepage, a p elsewhere.
+// The two-column grid lives here rather than on <header> because they are
+// this element's children, and grid only places direct children.
+.site-name {
+	margin: 0;
+	line-height: 1.5em;
+	font-size: 100%;
+	font-weight: normal;
+	color: #333;
+	border-right: 0 none;
+	font-family: $sansStack;
+	@media screen and (min-width: $breakpointColumns) {
+		display: grid;
+		grid-template-columns: $labelColumn $contentColumn;
+		column-gap: $columnGutter;
+		align-items: baseline;
 	}
 }
 
@@ -32,6 +35,13 @@ header {
 	width: ($leftColumn - 1em);
 	max-width: ($leftColumn - 1em);
 	margin: 0.6em 0;
+	@media screen and (min-width: $breakpointColumns) {
+		grid-column: 1;
+		// Pushed to the column's end so the artwork meets the same gutter edge
+		// as the section labels in the body. Below this breakpoint it stays at
+		// the start, where the labels are also left-aligned.
+		justify-self: end;
+	}
 }
 
 .roles {
@@ -43,16 +53,18 @@ header {
 		margin: 1.8em 2em 1em;
 		font-family: $sansStack;
 		font-size: 0.8em;
+		// Unitless, so the tagline's line box is set by its own font size
+		// rather than inherited from whichever element wraps it.
+		line-height: 1.5;
 	}
 	@media screen and (min-width: $breakpointColumns) {
 		grid-column: 2; // sits where the content column starts
 		margin-left: 0;
 		// Opt out of the grid's baseline alignment. The logotype is a PNG, so
-		// the h1 has no real baseline for the grid to use and falls back to its
-		// invisible font strut - which dragged the artwork about 20px below this
-		// tagline. With the tagline out of it the h1 sits at the row start,
-		// where the 1.8em margin above already lines the two up.
-		// Revisit if the logotype becomes live text (#71).
+		// it has no text baseline to share with this tagline, and letting the
+		// grid try drags one of them out of line. Sitting at the row start
+		// instead, the 1.8em margin above lines the two up.
+		// Revisit if the logotype becomes live text (#101).
 		align-self: start;
 	}
 }
