@@ -12,12 +12,23 @@ figcaption {
 	text-transform: uppercase;
 	color: $color-light-text;
 	letter-spacing: 0.1em;
-	@media screen and (min-width: $breakpoint1) {
+	// Only once the page is in two columns is there a margin for the caption to
+	// move into. Below this it stays in flow under the image.
+	@media screen and (min-width: $breakpointColumns) {
 		position: absolute;
 		top: 0;
-		left: -24.40426%;
-		width: 23.40426%;
 		text-align: right;
+		// Anchored to the figure's left edge and pushed clear of it, rather than
+		// sized as a percentage of the figure. The figure is 90% of the content
+		// column, so no percentage of it lands on the label column; these put
+		// the caption's right edge on the label column's own right edge at any
+		// width, and give the longest caption word room to fit.
+		right: 100%;
+		width: 11.25rem;
+		margin-right: 1.5rem;
+		// Last resort. Without it a word wider than the box overhangs to the
+		// right, across the gutter and onto the image.
+		overflow-wrap: break-word;
 	}
 }
 
