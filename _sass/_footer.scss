@@ -2,10 +2,16 @@
 
 footer {
 	margin-top: 3em;
-	// Horizontal padding lives on .footer-inner; the rule stays full width.
+	// The rule is this element's top border, so the element is capped at the
+	// page width to put it on the same right edge as the rules above the body
+	// sections. Only the cap belongs here: the horizontal gutters stay on
+	// .footer-inner, since setting them in both places would indent the
+	// content twice.
+	box-sizing: border-box;
+	max-width: $pageMaxWidth;
 	padding: 1em 0 0;
 	color: $color-light-text;
-	border-top: 1px solid $darkGray;
+	border-top: 1px solid $color-base-text; // same rule as the body sections
 	font-family: $sansStack;
 }
 
