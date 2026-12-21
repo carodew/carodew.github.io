@@ -37,10 +37,10 @@ layout: default
 			{% endfor %}
 			<div class="prev-next-nav">
 			  {% if prevProject %}
-			  <span class="prev">Previous: <a href="{{ prevProject.url }}">{{ prevProject["h1-and-link-title"] }}</a> </span>
+			  <span class="prev"><a href="{{ prevProject.url }}">Previous: {{ prevProject["h1-and-link-title"] }}</a> </span>
 			  {% endif %}
 			  {% if nextProject %}
-			  <span class="next">Next: <a href="{{ nextProject.url }}">{{ nextProject["h1-and-link-title"] }}</a></span>
+			  <span class="next"> <a href="{{ nextProject.url }}">Next: {{ nextProject["h1-and-link-title"] }}</a></span>
 			  {% endif %}
 			</div>
 		</div>
