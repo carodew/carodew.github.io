@@ -48,8 +48,6 @@ header {
 	display: none;
 	@media screen and (min-width: 53.75em) { //  860em/16
 		display:inline-block;
-		*display: inline;
-		*zoom:1;
 		margin: 1.8em 2em 1em;
 		font-family: $sansStack;
 		font-size: 0.8em;
