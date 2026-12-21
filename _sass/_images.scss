@@ -24,8 +24,12 @@ figcaption {
 		// the caption's right edge on the label column's own right edge at any
 		// width, and give the longest caption word room to fit.
 		right: 100%;
-		width: 11.25rem;
-		margin-right: 1.5rem;
+		// px, not rem: rem scales with the root font size but the column layout
+		// does not, so at 200% text size a rem-sized box reached 360px wide and
+		// carried the caption off the left of the window (1.4.4). Fixed here,
+		// the box stays put and the text wraps and breaks inside it instead.
+		width: 180px;
+		margin-right: 24px;
 		// Last resort. Without it a word wider than the box overhangs to the
 		// right, across the gutter and onto the image.
 		overflow-wrap: break-word;
